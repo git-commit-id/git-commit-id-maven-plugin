@@ -37,6 +37,8 @@ import pl.project13.core.GitProvider;
  */
 public abstract class AheadBehindTest<T extends GitProvider> {
 
+  private static final String BRANCH = "test";
+
   @TempDir
   public Path remoteRepository;
 
@@ -141,7 +143,11 @@ public abstract class AheadBehindTest<T extends GitProvider> {
   }
 
   protected void createRemoteRepository() throws Exception {
-    Git.init().setBare(true).setDirectory(remoteRepository.toFile()).call();
+    Git.init()
+        .setBare(true)
+        .setInitialBranch(BRANCH)
+        .setDirectory(remoteRepository.toFile())
+        .call();
   }
 
   protected void setupLocalRepository() throws Exception {
@@ -149,12 +155,13 @@ public abstract class AheadBehindTest<T extends GitProvider> {
         Git.cloneRepository()
             .setURI(remoteRepository.toFile().toURI().toString())
             .setDirectory(localRepository.toFile())
-            .setBranch("master")
+            .setBranch(BRANCH)
             .call();
 
     StoredConfig config = localRepositoryGit.getRepository().getConfig();
-    config.setString(ConfigConstants.CONFIG_BRANCH_SECTION, "master", "remote", "origin");
-    config.setString(ConfigConstants.CONFIG_BRANCH_SECTION, "master", "merge", "refs/heads/master");
+    config.setString(ConfigConstants.CONFIG_BRANCH_SECTION, BRANCH, "remote", "origin");
+    config.setString(
+        ConfigConstants.CONFIG_BRANCH_SECTION, BRANCH, "merge", "refs/heads/" + BRANCH);
     config.save();
   }
 
@@ -163,7 +170,7 @@ public abstract class AheadBehindTest<T extends GitProvider> {
         Git.cloneRepository()
             .setURI(remoteRepository.toFile().toURI().toString())
             .setDirectory(secondLocalRepository.toFile())
-            .setBranch("master")
+            .setBranch(BRANCH)
             .call();
   }
 
