@@ -2,7 +2,7 @@
 
 [![Build Status](https://github.com/git-commit-id/git-commit-id-maven-plugin/workflows/Java%20CI/badge.svg?branch=master)](https://github.com/git-commit-id/git-commit-id-maven-plugin/actions)
 [![Coverage Status](https://coveralls.io/repos/github/git-commit-id/git-commit-id-maven-plugin/badge.svg?branch=master)](https://coveralls.io/github/git-commit-id/git-commit-id-maven-plugin?branch=master)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/io.github.git-commit-id/git-commit-id-maven-plugin/badge.svg)](https://central.sonatype.com/artifact/io.github.git-commit-id/git-commit-id-maven-plugin)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.git-commit-id/git-commit-id-maven-plugin)](https://central.sonatype.com/artifact/io.github.git-commit-id/git-commit-id-maven-plugin)
 
 Exports git version info to maven as properties in the `pom.xml` and as a file in the build output. Code generation and resource loading enable access to the build's version info at runtime.  
 Unsure if this addresses your problem? [Read about common use cases](docs/use-cases.md).
